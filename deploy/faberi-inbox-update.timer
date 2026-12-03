@@ -1,0 +1,11 @@
+[Unit]
+Description=Agenda a atualização diária do Faberi Inbox
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 America/Sao_Paulo
+Persistent=true
+AccuracySec=1min
+Unit=faberi-inbox-update.service
+
+[Install]
+WantedBy=timers.target

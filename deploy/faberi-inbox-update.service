@@ -1,0 +1,16 @@
+[Unit]
+Description=Atualiza a imagem do Faberi Inbox
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/faberi-inbox/docker-compose.yml
+
+[Service]
+Type=oneshot
+ExecStart=/opt/faberi-inbox/update.sh
+TimeoutStartSec=30min
+UMask=0027
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
